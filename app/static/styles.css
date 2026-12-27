@@ -17,3 +17,6 @@ button,.file-label{font-weight:500}
 .flow p{margin:.35rem 0 0;line-height:1.6}
 .flow mark{background:none;color:inherit;font-weight:700;border-bottom:3px solid #f2c14e}
 .flow li.current-sentence{background:#fff4c7;border-color:#233b57}
+
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem}
+.compare>div{background:#fff;border:1px solid #dde3ea;border-radius:10px;padding:0 1.25rem}
