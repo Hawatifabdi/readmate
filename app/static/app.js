@@ -248,3 +248,13 @@ function showResult(task, data) {
   box.textContent = '';
   box.appendChild(grid);
 }
+// Keeps the side-by-side boxes matching the reader's chosen settings.
+function styleColumns() {
+  const chosen = $('readingView').style;
+  document.querySelectorAll('.compare>div').forEach(box => {
+    ['fontFamily', 'fontSize', 'lineHeight', 'letterSpacing', 'backgroundColor', 'color']
+      .forEach(setting => { box.style[setting] = chosen[setting]; });
+  });
+}
+new MutationObserver(styleColumns).observe($('readingView'), { attributeFilter: ['style'] });
+new MutationObserver(styleColumns).observe($('aiOutput'), { childList: true });
