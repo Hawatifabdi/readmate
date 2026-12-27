@@ -109,6 +109,7 @@ async function runAI(task, question = '') {
   try {
     const data = await postJSON('/api/assist', { text: passage, task, question });
     showResult(task, data);
+    document.dispatchEvent(new CustomEvent('ai-answer', { detail: task }));
     status(t('ready'));
     if (task === 'voice_question') say(data.result);
   } catch (error) {
