@@ -75,7 +75,7 @@ auth.append(art, side); mode(false);
 function enter(name, email) {
   auth.remove(); document.body.classList.remove('locked');
   hi.replaceChildren(make('span', '', 'hello'), name ? ', ' + name : '');
-  who.textContent = email ? name + ' · ' + email : t('guest');
+  who.textContent = name + ' · ' + email; account.hidden = !email;
   show($('survey').hidden ? 'navHome' : 'navSettings');
 }
 side.onsubmit = async event => {
