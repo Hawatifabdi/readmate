@@ -24,3 +24,13 @@ button,.file-label{font-weight:500}
 /* Definition panel and feedback buttons */
 #definitionOutput{white-space:normal}#definitionOutput h4{margin:0;font-size:1.15rem}#definitionOutput p{margin:.4rem 0 .8rem;line-height:1.6}
 #definitionStatus:empty{margin:0}.feedback button[aria-pressed=true]{border:3px solid #233b57}
+
+/* Sentence difficulty and compact, readable quiz cards */
+.reading .difficult-sentence{background:#fff0e8;border-bottom:3px solid #a33d12;border-radius:3px}
+#quizOutput{display:grid;gap:.75rem}
+#quizOutput .quiz-question{min-width:0;margin:0;padding:1rem;border:1px solid #d7dde4;border-radius:12px;background:#fff}
+#quizOutput legend{max-width:100%;padding:0 .25rem;font-weight:650;line-height:1.5}
+#quizOutput .quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.5rem;margin:.6rem 0}
+#quizOutput .quiz-option{width:100%;min-height:2.8rem;margin:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#quizOutput .quiz-option[aria-pressed=true]{border:2px solid #233b57;background:#eef3f8}
+#quizOutput .quiz-feedback{min-height:1.5em;margin:.4rem 0 0;line-height:1.5}
