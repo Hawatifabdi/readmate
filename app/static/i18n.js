@@ -1,7 +1,8 @@
 // Interface text. The Swahili strings are a first draft: ask a fluent speaker to review them.
 const STRINGS = {
   en: {
-    surveyTitle: 'How do you like to read?', surveyHint: 'Optional. This is not a test. Tick what helps you, and change it whenever you like.', qSpace: 'Which makes text easier to read?', oBigger: 'Bigger text', oLines: 'More space between lines', oLetters: 'More space between letters', oNarrow: 'Shorter lines', oSoft: 'A soft background colour', qVoice: 'Would you like to listen?', oVoice: 'Yes, read text to me', oSlow: 'Read more slowly', qVisual: 'Do pictures or steps help you?', oVisual: 'Yes, show the text as visual steps', surveySave: 'Use these settings', surveySkip: 'Skip', surveyAgain: 'Answer the survey again', reset: 'Reset settings', width: 'Line length', visualTitle: 'Visual steps', listenHint: 'Press Read aloud when you want to listen.', saved: 'Settings applied.',
+   privacy: 'When you use AI help, your text and question are sent to Google. Voice input may send audio to your browser’s speech service. ReadMate does not save your text or audio.', 
+    surveyTitle: 'How do you like to read?', surveyHint: 'Optional. This is not a test. Tick what helps you, and change it whenever you like.', qSpace: 'Which makes text easier to read?', oBigger: 'Bigger text', oLines: 'More space between lines', oLetters: 'More space between letters', oNarrow: 'Shorter lines', oSoft: 'A soft background colour', qVoice: 'Would you like to listen?', oVoice: 'I want to hear the text', oSlow: 'Read more slowly', qVisual: 'Do pictures or steps help you?', oVisual: 'Yes, show the text as visual steps', surveySave: 'Use these settings', surveySkip: 'Skip', surveyAgain: 'Answer the survey again', reset: 'Reset settings', width: 'Line length', visualTitle: 'Visual steps', listenHint: 'Press Read aloud when you want to listen.', saved: 'Settings applied.',
     tagline: 'A reading and learning companion that adapts to you.', language: 'Language',
     profileTitle: 'Set up your reading preferences', profileHint: 'Choose what feels comfortable. You can change these settings whenever you like.',
     support: 'Preferred support', combined: 'A mix of text, audio and visuals', textMode: 'Mostly text', audioMode: 'Mostly audio', visualMode: 'More visual explanations',
@@ -21,10 +22,14 @@ const STRINGS = {
     noSpeech: 'Speech output is not supported in this browser.', noVoice: 'This device has no voice for this language. You can still read the text.',
     noMic: 'Voice input is unavailable in this browser. You can type a question instead.', micError: 'Voice input error: {e}. Try again or type your question.',
     listening: 'Listening. Ask your question aloud.', youAsked: 'You asked: “{q}”', interrupted: 'Speech was interrupted.',
-    spelledOk: '{word} appears to be correctly spelled.', suggestions: 'Possible spelling: {list}', none: 'No suggestion found.', failed: 'Request failed.'
+    spelledOk: '{word} appears to be correctly spelled.', suggestions: 'Possible spelling: {list}', none: 'No suggestion found.', failed: 'Request failed.',
+    definitionTitle: 'What does this word mean?', definitionHint: 'Double-click a word in your reading, or type it here. Then press the button.', definitionPlaceholder: 'Word from your reading', defineWord: 'Show meaning', needWord: 'Choose or type a word first.', hearMeaning: 'Hear the meaning',
+    definitionByAI: 'AI-generated. It may be wrong, so compare it with the passage.', definitionTest: 'Test answer (not from AI)',
+    helpfulQuestion: 'Was this helpful?', helpful: 'Helpful', notHelpful: 'Not helpful', feedbackSaved: 'Thank you. Your choice is kept only in this browser.', feedbackNotSaved: 'Thank you. This browser could not save your choice.'
   },
   sw: {
-    surveyTitle: 'Unapenda kusoma vipi?', surveyHint: 'Si lazima. Huu si mtihani. Chagua kinachokusaidia, na ubadilishe wakati wowote.', qSpace: 'Ni nini hurahisisha kusoma?', oBigger: 'Maandishi makubwa', oLines: 'Nafasi zaidi kati ya mistari', oLetters: 'Nafasi zaidi kati ya herufi', oNarrow: 'Mistari mifupi', oSoft: 'Rangi laini ya mandharinyuma', qVoice: 'Ungependa kusikiliza?', oVoice: 'Ndiyo, nisomee maandishi', oSlow: 'Soma polepole', qVisual: 'Je, picha au hatua hukusaidia?', oVisual: 'Ndiyo, onyesha maandishi kama hatua za picha', surveySave: 'Tumia mipangilio hii', surveySkip: 'Ruka', surveyAgain: 'Jibu maswali tena', reset: 'Weka upya mipangilio', width: 'Urefu wa mstari', visualTitle: 'Hatua za picha', listenHint: 'Bonyeza Soma kwa sauti ukitaka kusikiliza.', saved: 'Mipangilio imetumika.',
+    privacy: 'Ukitumia msaada wa AI, maandishi na swali lako hutumwa kwa Google. Ukiuliza kwa sauti, huenda sauti ikatumwa kwa huduma ya sauti ya kivinjari chako. ReadMate haihifadhi maandishi wala sauti yako.',
+    surveyTitle: 'Unapenda kusoma vipi?', surveyHint: 'Si lazima. Huu si mtihani. Chagua kinachokusaidia, na ubadilishe wakati wowote.', qSpace: 'Ni nini hurahisisha kusoma?', oBigger: 'Maandishi makubwa', oLines: 'Nafasi zaidi kati ya mistari', oLetters: 'Nafasi zaidi kati ya herufi', oNarrow: 'Mistari mifupi', oSoft: 'Rangi laini ya mandharinyuma', qVoice: 'Ungependa kusikiliza?', oVoice: 'Nataka kusikia maandishi', oSlow: 'Soma polepole', qVisual: 'Je, picha au hatua hukusaidia?', oVisual: 'Ndiyo, onyesha maandishi kama hatua za picha', surveySave: 'Tumia mipangilio hii', surveySkip: 'Ruka', surveyAgain: 'Jibu maswali tena', reset: 'Weka upya mipangilio', width: 'Urefu wa mstari', visualTitle: 'Hatua za picha', listenHint: 'Bonyeza Soma kwa sauti ukitaka kusikiliza.', saved: 'Mipangilio imetumika.',
     tagline: 'Msaidizi wa kusoma na kujifunza unaoendana nawe.', language: 'Lugha',
     profileTitle: 'Weka mapendeleo yako ya kusoma', profileHint: 'Chagua kinachokufaa. Unaweza kubadilisha wakati wowote.',
     support: 'Msaada unaopendelea', combined: 'Mchanganyiko wa maandishi, sauti na michoro', textMode: 'Maandishi zaidi', audioMode: 'Sauti zaidi', visualMode: 'Maelezo ya picha zaidi',
@@ -44,6 +49,9 @@ const STRINGS = {
     noSpeech: 'Kivinjari hiki hakiwezi kutoa sauti.', noVoice: 'Kifaa hiki hakina sauti ya lugha hii. Bado unaweza kusoma maandishi.',
     noMic: 'Kivinjari hiki hakiwezi kusikiliza. Andika swali lako.', micError: 'Hitilafu ya sauti: {e}. Jaribu tena au andika swali.',
     listening: 'Ninasikiliza. Uliza swali lako.', youAsked: 'Uliuliza: “{q}”', interrupted: 'Sauti ilikatizwa.',
-    spelledOk: '{word} limeandikwa sawa.', suggestions: 'Huenda ulimaanisha: {list}', none: 'Hakuna pendekezo.', failed: 'Ombi halikufanikiwa.'
+    spelledOk: '{word} limeandikwa sawa.', suggestions: 'Huenda ulimaanisha: {list}', none: 'Hakuna pendekezo.', failed: 'Ombi halikufanikiwa.',
+    definitionTitle: 'Neno hili lina maana gani?', definitionHint: 'Bofya neno mara mbili katika maandishi yako, au liandike hapa. Kisha bonyeza kitufe.', definitionPlaceholder: 'Neno kutoka kwenye maandishi', defineWord: 'Onyesha maana', needWord: 'Kwanza chagua au andika neno.', hearMeaning: 'Sikia maana',
+    definitionByAI: 'Limetengenezwa na AI. Huenda lina makosa, kwa hivyo lilinganishe na maandishi.', definitionTest: 'Jibu la majaribio (si la AI)',
+    helpfulQuestion: 'Je, hili limekusaidia?', helpful: 'Limenisaidia', notHelpful: 'Halijanisaidia', feedbackSaved: 'Asante. Chaguo lako limehifadhiwa kwenye kivinjari hiki pekee.', feedbackNotSaved: 'Asante. Kivinjari hiki hakikuweza kuhifadhi chaguo lako.'
   }
 };

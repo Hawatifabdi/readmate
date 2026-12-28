@@ -40,3 +40,12 @@
 - English and Kiswahili passages give up to three questions; a very short passage gives a clear message.
 - Each answer appears in the passage; wrong answers show the source sentence.
 - Nothing is scored or saved.
+
+## Word meanings and feedback
+- Double-click a word in the passage: it appears in the box, and nothing is sent until the button is pressed.
+- Type a word instead; press Enter; use the panel with the keyboard only.
+- No passage, no word, and an AI error each give a clear message.
+- The answer is labelled AI-generated, or as a test answer in mock mode.
+- Opening another passage or changing language clears the old meaning.
+- Helpful / Not helpful: pressing twice counts once; changing your mind moves the count.
+- Browser storage holds only counts for each task: no passage, word or answer.

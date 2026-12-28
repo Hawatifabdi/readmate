@@ -108,7 +108,8 @@ async function runAI(task, question = '') {
   status(t('working'));
   try {
     const data = await postJSON('/api/assist', { text: passage, task, question });
-    $('aiOutput').textContent = data.result;
+    showResult(task, data);
+    document.dispatchEvent(new CustomEvent('ai-answer', { detail: task }));
     status(t('ready'));
     if (task === 'voice_question') say(data.result);
   } catch (error) {
@@ -224,3 +225,37 @@ $('language').onchange = applyLanguage;
 ['fontChoice', 'fontSize', 'lineSpace', 'letterSpace', 'readWidth', 'background'].forEach(id => $(id).addEventListener('input', applySettings));
 applySettings();
 applyLanguage();
+
+// Shows simplified text beside the original. Other AI answers show as before.
+function showResult(task, data) {
+  const box = $('aiOutput');
+  if (task !== 'simplify') { box.textContent = data.result; return; }
+  const sw = lang() === 'sw';
+  const column = (title, body) => {
+    const part = document.createElement('div');
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const text = document.createElement('p');
+    text.textContent = body;
+    part.append(heading, text);
+    return part;
+  };
+  const simpler = data.mock
+    ? (sw ? 'Jibu la majaribio (si la AI)' : 'Test answer (not from AI)')
+    : (sw ? 'Toleo rahisi (limetengenezwa na AI)' : 'Simpler version (AI-generated)');
+  const grid = document.createElement('div');
+  grid.className = 'compare';
+  grid.append(column(sw ? 'Maandishi asilia' : 'Original', passage), column(simpler, data.result));
+  box.textContent = '';
+  box.appendChild(grid);
+}
+// Keeps the side-by-side boxes matching the reader's chosen settings.
+function styleColumns() {
+  const chosen = $('readingView').style;
+  document.querySelectorAll('.compare>div').forEach(box => {
+    ['fontFamily', 'fontSize', 'lineHeight', 'letterSpacing', 'backgroundColor', 'color']
+      .forEach(setting => { box.style[setting] = chosen[setting]; });
+  });
+}
+new MutationObserver(styleColumns).observe($('readingView'), { attributeFilter: ['style'] });
+new MutationObserver(styleColumns).observe($('aiOutput'), { childList: true });
