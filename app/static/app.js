@@ -49,21 +49,21 @@ function openReader() {
   document.dispatchEvent(new Event('passage-opened'));
 }
 
-// Speaks text without ever changing the passage.
-function say(text, onDone) {
-  if (!('speechSynthesis' in window)) return status(t('noSpeech'));
+// Speaks text without ever changing the passage. Problems are shown with `tell`, by default in the status line.
+function say(text, onDone, tell = status) {
+  if (!('speechSynthesis' in window)) return tell(t('noSpeech'));
   const mine = ++session;
   speechSynthesis.cancel();
   speechSynthesis.resume();
   const utterance = new SpeechSynthesisUtterance(text);
   const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
   const voice = voices.find(v => v.lang.toLowerCase().startsWith(lang()));
-  if (voices.length && !voice) return status(t('noVoice'));
+  if (voices.length && !voice) return tell(t('noVoice'));
   if (voice) utterance.voice = voice;
   utterance.lang = SPEECH_LANG[lang()];
   utterance.rate = Number($('speechRate').value);
   utterance.onend = () => { if (mine === session && onDone) onDone(); };
-  utterance.onerror = () => { if (mine === session) status(t('interrupted')); };
+  utterance.onerror = () => { if (mine === session) tell(t('interrupted')); };
   speechSynthesis.speak(utterance);
 }
 
@@ -156,19 +156,49 @@ async function startQuiz() {
   catch (error) { $('quizOutput').textContent = error.message; }
 }
 
+// Shows spelling help beside the word box, where the reader is looking.
+const tellSpelling = message => { $('spellingOutput').textContent = message; };
+let spellingRequest = 0;  // so a slow, old answer cannot replace a newer one
+
 async function checkWord() {
+  const word = $('wordInput').value.trim(), mine = ++spellingRequest;
+  if (!word) return tellSpelling(t('needWord'));
   try {
-    const d = await postJSON('/api/spelling', { word: $('wordInput').value.trim() });
-    let result = '';
-    if (d.is_correct === true) result = t('spelledOk', { word: d.word });
-    else if (d.is_correct === false) result = t('suggestions', { list: d.suggestions.join(', ') || t('none') });
-    $('spellingOutput').textContent = `${result} ${d.notice}`.trim();
-  } catch (error) { $('spellingOutput').textContent = error.message; }
+    const d = await postJSON('/api/spelling', { word });
+    if (mine !== spellingRequest) return;
+    if (d.suggestions.length) return showSuggestions(d);
+    const result = d.is_correct === true ? t('spelledOk', { word: d.word }) : d.is_correct === false ? t('none') : '';
+    tellSpelling(`${result} ${d.notice}`.trim());
+  } catch (error) { if (mine === spellingRequest) tellSpelling(error.message); }
+}
+
+// Each suggestion is a button: it puts the word in the box and says it, so the reader can choose by ear.
+function showSuggestions(d) {
+  const row = document.createElement('div'), notice = document.createElement('p'), problem = document.createElement('p');
+  row.className = 'actions';
+  notice.className = 'hint';
+  notice.textContent = d.notice;
+  problem.setAttribute('role', 'status');
+  d.suggestions.forEach(word => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = word;
+    button.setAttribute('aria-label', `${t('sayWord')}: ${word}`);
+    button.onclick = () => {
+      $('wordInput').value = word;
+      problem.textContent = '';
+      say(word, null, message => { problem.textContent = message; });
+    };
+    row.appendChild(button);
+  });
+  tellSpelling(t('suggestions', { list: '' }));
+  $('spellingOutput').append(row, notice, problem);
 }
 
 function sayWord() {
   const word = $('wordInput').value.trim();
-  if (word) say(word);
+  if (!word) return tellSpelling(t('needWord'));
+  say(word, null, tellSpelling);
 }
 
 async function uploadDocument(file) {
