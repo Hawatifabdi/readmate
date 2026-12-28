@@ -1,7 +1,11 @@
 from flask import Flask
+from dotenv import load_dotenv
 
 
 def create_app():
+    # `python run.py` does not load .env automatically (unlike the Flask CLI).
+    # Load it here so the documented startup path can configure the AI provider.
+    load_dotenv()
     app = Flask(__name__, static_folder="static", static_url_path="/static")
     app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 MB upload/request limit
 

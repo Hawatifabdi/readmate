@@ -11,6 +11,10 @@ const source = () => $('sourceText').value.trim();
 function applyLanguage() {
   stopSpeech(false);
   document.documentElement.lang = lang();
+  spans.forEach(span => {
+    span.classList.remove('difficult-sentence');
+    span.removeAttribute('aria-label');
+  });
   document.querySelectorAll('[data-i18n]').forEach(el => {
     if (el.id === 'readingView' && passage) return;
     el.textContent = t(el.dataset.i18n);
@@ -93,10 +97,15 @@ function pauseReading() {
 }
 
 async function postJSON(path, payload) {
-  const response = await fetch(path, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...payload, language: lang() })
-  });
+  let response;
+  try {
+    response = await fetch(path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, language: lang() })
+    });
+  } catch {
+    throw new Error(t('serverUnavailable'));
+  }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || t('failed'));
   return data;
@@ -122,6 +131,22 @@ async function analyse() {
   try {
     const data = await postJSON('/api/analyse', { text: passage || source() });
     $('analysisOutput').textContent = [data.notice || data.message, ...data.sentences.map(s => `[${s.label}] ${s.text}`)].join('\n');
+    // The estimate is English-only. Mark higher-complexity sentences in the
+    // reading view when the model returned labels for the open passage.
+    spans.forEach(span => {
+      span.classList.remove('difficult-sentence');
+      span.removeAttribute('aria-label');
+    });
+    if (lang() === 'en' && spans.length) {
+      const key = text => text.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+      const labels = new Map(data.sentences.map(sentence => [key(sentence.text), sentence.label]));
+      spans.forEach(span => {
+        if (labels.get(key(span.textContent)) === 'higher') {
+          span.classList.add('difficult-sentence');
+          span.setAttribute('aria-label', `${t('difficultyHigh')}: ${span.textContent.trim()}`);
+        }
+      });
+    }
   } catch (error) { status(error.message); }
 }
 
@@ -130,22 +155,28 @@ function showQuiz(questions) {
   box.textContent = '';
   questions.forEach(q => {
     const set = document.createElement('fieldset');
+    set.className = 'quiz-question';
     const legend = document.createElement('legend');
     legend.textContent = q.prompt;
     const feedback = document.createElement('p');
+    feedback.className = 'quiz-feedback';
     feedback.setAttribute('role', 'status');
+    const options = document.createElement('div');
+    options.className = 'quiz-options';
     set.appendChild(legend);
     q.options.forEach((option, index) => {
       const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'quiz-option';
       button.textContent = option;
       button.setAttribute('aria-pressed', 'false');
       button.onclick = () => {
-        set.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        options.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
         feedback.textContent = index === q.answer_index ? t('correct') : `${t('tryAgain')} ${q.evidence}`;
       };
-      set.appendChild(button);
+      options.appendChild(button);
     });
-    set.appendChild(feedback);
+    set.append(options, feedback);
     box.appendChild(set);
   });
 }
@@ -177,7 +208,9 @@ async function uploadDocument(file) {
   form.append('language', lang());
   status(t('working'));
   try {
-    const response = await fetch('/api/documents/extract', { method: 'POST', body: form });
+    let response;
+    try { response = await fetch('/api/documents/extract', { method: 'POST', body: form }); }
+    catch { throw new Error(t('serverUnavailable')); }
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || t('failed'));
     $('sourceText').value = data.text;

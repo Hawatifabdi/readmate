@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lexend&family=Atkinson+Hyperlegible&display=swap');
+:root{--ink:#292d29;--brand:#294c3c;--deep:#294c3c;--coral:#c98260;--sun:#dde6dc;--page:#f7f5ef}
+body{background:var(--page);color:var(--ink);padding-left:240px;font-family:Inter,"Segoe UI",-apple-system,sans-serif}
+body.locked{overflow:hidden}
+.off{display:none!important}
+header{background:none;color:var(--ink);padding:.8rem 2rem;display:flex;justify-content:flex-end}
+header h1,header p{display:none}
+main{max-width:960px;margin:0 auto 2rem;padding:0 1.5rem}
+.panel{border:0;border-radius:14px;padding:2rem;box-shadow:0 12px 40px #12523f14}
+button,select,input,textarea,.file-label{border-radius:14px;border:1px solid #dcd5c8}
+button{font-weight:600;background:#fff;color:var(--ink);transition:transform .15s}
+button:hover{transform:translateY(-2px);background:#fff4e6}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--coral)}
+#openReader,#readAloud,#startQuiz,.auth .primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.app-menu{position:fixed;inset:0 auto 0 0;width:240px;background:var(--deep);display:flex;flex-direction:column;gap:.4rem;padding:1.5rem 1rem;z-index:5}
+.brand,.logo{font:700 1.6rem Inter,sans-serif;color:var(--sun);margin-bottom:1.5rem}
+.app-menu button{background:none;border:0;color:#cfe3da;text-align:left;padding:.85rem 1rem}
+.app-menu button[data-on]{background:var(--sun);color:var(--deep)}
+.app-menu .out{margin-top:auto}
+.hero{padding:2rem 0 .5rem}
+.auth-art{background:var(--brand);color:#fff}
+.hero h2,.auth-art h2{font:700 clamp(2rem,4vw,3rem)/1.15 Inter,sans-serif;letter-spacing:-.03em;margin:.4rem 0}
+.back{margin-bottom:1rem}
+.auth{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:1.2fr 1fr;background:var(--page);overflow:auto}
+.auth-art{display:flex;flex-direction:column;justify-content:center;padding:4rem}
+.auth-form{display:flex;flex-direction:column;justify-content:center;gap:.8rem;width:min(360px,85%);margin:auto;padding:2rem 0}
+.auth-form label{display:grid;gap:.3rem;font-weight:600}
+.auth-form input{padding:.8rem}
+.auth-form .link{background:none;border:0;color:var(--brand)}
+.note{font-size:.85rem;color:#5b6660}
+.error{color:#a32d12;margin:0}
+.flow li::before{background:var(--brand)}
+@media(max-width:760px){
+body{padding:0 0 5rem}
+.app-menu{inset:auto 0 0 0;width:auto;flex-direction:row;padding:.4rem}
+.brand{display:none}
+.app-menu button{flex:1;text-align:center;padding:.6rem .2rem;font-size:.8rem}
+.app-menu .out{margin:0}
+.auth{grid-template-columns:1fr}
+.auth-art{padding:2rem}
+main{padding:0 .7rem}
+.panel,.hero{padding:1.4rem}
+}
+main{max-width:1100px}
+.home,.doc,.assist{min-width:0}
+.panel{border:1px solid #e7e3da;box-shadow:none}
+.panel h3{border-top:1px solid #e7e3da;padding-top:1rem}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.5rem;align-items:start;padding:1.25rem}
+#readingView{min-height:55vh;background:#fff;padding:2rem}
+.assist{background:var(--sun);border-radius:14px;padding:1rem}
+.assist h2{font-size:1.15rem}.assist input{max-width:100%}
+#aiOutput:not(:empty){border-left:4px solid var(--coral)}
+.preview{border:1px solid #e7e3da;border-radius:12px;padding:1rem}
+.auth-form .off{display:none}.auth-form .peek{display:flex;gap:.5rem;font-weight:400}
+.auth-form{min-height:min-content}
+@media(max-width:1000px){.workspace{grid-template-columns:1fr}}
+input[type=range],input[type=checkbox]{accent-color:var(--brand)}
+
+/* Quiet finishing details: keep the reading content ahead of the controls. */
+button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+button:hover{transform:none;border-color:#b8c6bb;background:#f3f6f2}
+.app-menu button:hover{background:#ffffff14;color:#fff}
+.app-menu button[data-on]{font-weight:650}
+.panel h3{margin:1.5rem 0 .4rem;padding-top:0;border:0}
+textarea{display:block;border-color:#d8ddd6;border-radius:10px;background:#fffefa;resize:vertical}
+textarea:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,.file-label:focus-within{outline:3px solid #a85d3c;outline-offset:2px}
+.reading{border:1px solid #e8e5dd;border-radius:10px}
+.assist{border:1px solid #d5dfd4}
+@media(max-width:760px){
+  body{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom))}
+  .app-menu{padding:.35rem .45rem calc(.35rem + env(safe-area-inset-bottom))}
+  .app-menu button{min-height:2.8rem}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}

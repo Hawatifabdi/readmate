@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReadMate | Personalised reading companion</title><link rel="stylesheet" href="/static/styles.css">
+  <title>ReadMate | Personalised reading companion</title><link rel="stylesheet" href="/static/styles.css"><link rel="stylesheet" href="/static/look.css">
 </head>
 <body>
 <header><h1>ReadMate</h1><p data-i18n="tagline">A reading and learning companion that adapts to you.</p><label><span data-i18n="language">Language</span> <select id="language"><option value="en">English</option><option value="sw">Kiswahili</option></select></label></header>
@@ -34,7 +34,7 @@
     <div class="actions"><button id="openSurvey" data-i18n="surveyAgain">Answer the survey again</button><button id="resetSettings" data-i18n="reset">Reset settings</button></div>
     <div class="settings">
       <label><span data-i18n="width">Line length</span> <input id="readWidth" type="range" min="40" max="90" step="5" value="90"></label>
-      <label><span data-i18n="font">Font</span> <select id="fontChoice"><option value="Arial, sans-serif">Arial</option><option value="Verdana, sans-serif">Verdana</option><option value="Tahoma, sans-serif">Tahoma</option><option value="Georgia, serif">Georgia</option></select></label>
+      <label><span data-i18n="font">Font</span> <select id="fontChoice"><option value="Arial, sans-serif">Arial</option><option value="Verdana, sans-serif">Verdana</option><option value="Tahoma, sans-serif">Tahoma</option><option value="Lexend, sans-serif">Lexend</option><option value="'Atkinson Hyperlegible', sans-serif">Atkinson Hyperlegible</option><option value="Georgia, serif">Georgia</option></select></label>
       <label><span data-i18n="textSize">Text size</span> <input id="fontSize" type="range" min="16" max="30" value="20"></label>
       <label><span data-i18n="lineSpacing">Line spacing</span> <input id="lineSpace" type="range" min="1.2" max="2.2" step="0.1" value="1.7"></label>
       <label><span data-i18n="letterSpacing">Letter spacing</span> <input id="letterSpace" type="range" min="0" max="0.15" step="0.01" value="0.03"></label>
@@ -69,5 +69,6 @@
     <h3 data-i18n="quizTitle">Check your understanding</h3><p data-i18n="quizHint">Optional. Fill the gap using the passage. Nothing is scored or saved.</p>
     <div class="actions"><button data-i18n="quizButton" id="startQuiz">Give me questions</button></div><div id="quizOutput"></div>
   </section>
-</main><script src="/static/i18n.js"></script><script src="/static/app.js"></script><script src="/static/visuals.js"></script><script src="/static/preferences.js"></script><script src="/static/feedback.js"></script><script src="/static/definitions.js"></script>
+
+</main><script src="/static/i18n.js"></script><script src="/static/app.js"></script><script src="/static/visuals.js"></script><script src="/static/preferences.js"></script><script src="/static/app-shell.js"></script><script src="/static/feedback.js"></script><script src="/static/definitions.js"></script>
 </body></html>
