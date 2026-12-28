@@ -55,3 +55,20 @@ main{max-width:1100px}
 .auth-form{min-height:min-content}
 @media(max-width:1000px){.workspace{grid-template-columns:1fr}}
 input[type=range],input[type=checkbox]{accent-color:var(--brand)}
+
+/* Quiet finishing details: keep the reading content ahead of the controls. */
+button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+button:hover{transform:none;border-color:#b8c6bb;background:#f3f6f2}
+.app-menu button:hover{background:#ffffff14;color:#fff}
+.app-menu button[data-on]{font-weight:650}
+.panel h3{margin:1.5rem 0 .4rem;padding-top:0;border:0}
+textarea{display:block;border-color:#d8ddd6;border-radius:10px;background:#fffefa;resize:vertical}
+textarea:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,.file-label:focus-within{outline:3px solid #a85d3c;outline-offset:2px}
+.reading{border:1px solid #e8e5dd;border-radius:10px}
+.assist{border:1px solid #d5dfd4}
+@media(max-width:760px){
+  body{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom))}
+  .app-menu{padding:.35rem .45rem calc(.35rem + env(safe-area-inset-bottom))}
+  .app-menu button{min-height:2.8rem}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
