@@ -3,6 +3,7 @@
 The passage and question are never logged, and the key is sent only in a request header.
 """
 import json
+import logging
 import os
 import re
 import socket
@@ -15,6 +16,7 @@ API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:gener
 TIMEOUT_SECONDS = 30
 MAX_PASSAGE_CHARS = 20_000
 MAX_QUESTION_CHARS = 500
+LOGGER = logging.getLogger(__name__)
 
 TASK_PROMPTS = {
     "simplify": "Rewrite the whole passage in simpler words and short sentences. Do not leave out any information.",
@@ -84,6 +86,7 @@ def call_gemini(payload: dict, model: str, api_key: str) -> str:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
             body = json.load(response)
     except urllib.error.HTTPError as exc:
+        LOGGER.warning("Gemini API returned HTTP %s", exc.code)
         if exc.code == 429:
             raise AIError("ai_limit", 429) from None
         if exc.code in (400, 401, 403, 404):  # wrong key, model name or request
@@ -94,8 +97,10 @@ def call_gemini(payload: dict, model: str, api_key: str) -> str:
     except urllib.error.URLError as exc:
         if isinstance(exc.reason, (TimeoutError, socket.timeout)):
             raise AIError("ai_timeout", 504) from None
+        LOGGER.warning("Gemini API connection failed (%s)", type(exc.reason).__name__)
         raise AIError("ai_failed") from None
-    except (OSError, ValueError):
+    except (OSError, ValueError) as exc:
+        LOGGER.warning("Gemini API request failed (%s)", type(exc).__name__)
         raise AIError("ai_failed") from None
 
     try:
