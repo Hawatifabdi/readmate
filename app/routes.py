@@ -1,5 +1,8 @@
 from flask import Blueprint, jsonify, request
 
+from app.ai import limits, monitoring, review
+from app.security import is_admin
+
 from app.messages import LANGUAGES, message
 from app.services.ai_service import AIError, assist_text
 from app.services.document_service import extract_document
@@ -44,6 +47,17 @@ def analyse():
     return jsonify(analyse_text(text, language))
 
 
+@bp.before_request
+def rate_limit():
+    """13. Limit the routes that cost money or write to disk."""
+    if request.path in ("/api/assist", "/api/feedback", "/api/review"):
+        if not limits.allow_request(f"{request.remote_addr or 'unknown'} {request.path}"):
+            monitoring.count("rate_limited")
+            language = language_of(read_json())
+            return error("too_many", language, 429)
+    return None
+
+
 @bp.post("/assist")
 def assist():
     data = read_json()
@@ -58,11 +72,49 @@ def assist():
     if task == "define" and not question:
         return error("need_word", language)
     try:
-        return jsonify(assist_text(text, task, question=question, language=language))
+        return jsonify(assist_text(text, task, question=question, language=language,
+                                   history=data.get("history")))
     except AIError as exc:
         return error(exc.key, language, exc.status)
-    except Exception:
+    except Exception as exc:
+        monitoring.log.error("unexpected error: %s", type(exc).__name__)  # the type only, never the text
         return error("ai_failed", language, 502)
+
+
+@bp.post("/feedback")
+def feedback():
+    """25. A rating for one answer. No passage, question or answer is stored."""
+    data = read_json()
+    language, rating = language_of(data), field(data, "rating")
+    facts = review.lookup(field(data, "answer_id"))
+    if rating not in ("helpful", "notHelpful") or not facts:
+        return error("bad_feedback", language)
+    saved = review.append("feedback.jsonl", {"kind": "rating", "rating": rating, "id": field(data, "answer_id"),
+                                             **facts})
+    return jsonify({"saved": saved})
+
+
+@bp.post("/review")
+def ask_for_review():
+    """23. The reader asks a person to check an answer, and agrees to share it."""
+    data = read_json()
+    language = language_of(data)
+    if data.get("consent") is not True or not field(data, "answer"):
+        return error("bad_feedback", language)
+    if not review.request_review(field(data, "answer_id"), field(data, "question"), field(data, "answer"),
+                                 field(data, "note")):
+        return error("bad_feedback", language)
+    return jsonify({"saved": True})
+
+
+@bp.get("/admin/metrics")
+def metrics():
+    """19. Totals for the team. Needs ADMIN_TOKEN in .env."""
+    if not is_admin(request):
+        return jsonify({"error": "Not found."}), 404
+    ratings = [r.get("rating") for r in review.read("feedback.jsonl") if r.get("kind") == "rating"]
+    return jsonify({"requests": monitoring.snapshot(), "tokens_today": limits.usage(),
+                    "feedback": {name: ratings.count(name) for name in ("helpful", "notHelpful")}})
 
 
 @bp.post("/quiz")

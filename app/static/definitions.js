@@ -28,7 +28,7 @@ function showDefinition(word, data) {
   heading.textContent = word;
   const label = document.createElement('p');
   label.className = 'hint';
-  label.textContent = t(data.mock ? 'definitionTest' : 'definitionByAI');
+  label.textContent = data.notice || (data.guardrail ? '' : t(data.mock ? 'definitionTest' : 'definitionByAI'));
   const meaning = document.createElement('p');
   meaning.textContent = data.result;
   const listen = document.createElement('button');
@@ -36,7 +36,7 @@ function showDefinition(word, data) {
   listen.textContent = t('hearMeaning');
   listen.onclick = () => say(`${word}. ${data.result}`);
   box.append(heading, label, meaning, listen);
-  showFeedback($('definitionFeedback'), 'define');
+  showFeedback($('definitionFeedback'), 'define', data.answer_id);
 }
 
 async function defineWord() {

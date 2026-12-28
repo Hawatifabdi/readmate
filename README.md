@@ -16,13 +16,13 @@ A student-built reading aid. It does not diagnose dyslexia. Who does what: `docs
 - Optional first-visit survey for spacing, listening and visuals; saved in the browser.
 - Visual steps: one numbered card per sentence, highlighted while reading (not an AI summary).
 - Paste or upload TXT and text PDF, read aloud with highlighting, pause, resume, repeat.
-- Voice or typed questions; AI replies are test replies marked `[MOCK]` / `[MFANO]`.
+- Voice or typed questions, simplify, explain and summarise, checked for accuracy (`docs/AI.md`). Without a key, replies are marked `[MOCK]` / `[MFANO]`.
 - Check your understanding: fill-the-gap questions from the passage, no AI needed. Review and limits: `docs/QUIZ_REVIEW.md`.
 - English spelling suggestions.
 - English sentence-difficulty hints from our own model. Method, results and limits: `docs/MODEL_REPORT.md`.
 
 ## Limits
-- No real AI provider is connected.
+- AI answers need your own Gemini key and can still be wrong.
 - No Kiswahili spelling check or difficulty model.
 - Speech depends on the browser and device voices. Voice input may send audio to the browser's speech service.
 - The difficulty model has validation results only; its final test has not been run yet.
@@ -30,4 +30,4 @@ A student-built reading aid. It does not diagnose dyslexia. Who does what: `docs
 ## API
 All POST endpoints accept `language`: `en` (default) or `sw`.
 `/api/health`, `/api/analyse` `{text}`, `/api/assist` `{text, task, question}`, `/api/quiz` `{text}`,
-`/api/spelling` `{word}`, `/api/documents/extract` (multipart `file`).
+`/api/spelling` `{word}`, `/api/feedback`, `/api/review` (see `docs/AI.md`), `/api/documents/extract` (multipart `file`).
