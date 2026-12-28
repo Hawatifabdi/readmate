@@ -97,10 +97,15 @@ function pauseReading() {
 }
 
 async function postJSON(path, payload) {
-  const response = await fetch(path, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...payload, language: lang() })
-  });
+  let response;
+  try {
+    response = await fetch(path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, language: lang() })
+    });
+  } catch {
+    throw new Error(t('serverUnavailable'));
+  }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || t('failed'));
   return data;
@@ -203,7 +208,9 @@ async function uploadDocument(file) {
   form.append('language', lang());
   status(t('working'));
   try {
-    const response = await fetch('/api/documents/extract', { method: 'POST', body: form });
+    let response;
+    try { response = await fetch('/api/documents/extract', { method: 'POST', body: form }); }
+    catch { throw new Error(t('serverUnavailable')); }
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || t('failed'));
     $('sourceText').value = data.text;

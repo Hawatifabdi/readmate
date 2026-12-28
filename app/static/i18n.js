@@ -22,7 +22,7 @@ const STRINGS = {
     noSpeech: 'Speech output is not supported in this browser.', noVoice: 'This device has no voice for this language. You can still read the text.',
     noMic: 'Voice input is unavailable in this browser. You can type a question instead.', micError: 'Voice input error: {e}. Try again or type your question.',
     listening: 'Listening. Ask your question aloud.', youAsked: 'You asked: “{q}”', interrupted: 'Speech was interrupted.',
-    spelledOk: '{word} appears to be correctly spelled.', suggestions: 'Possible spelling: {list}', none: 'No suggestion found.', failed: 'Request failed.',
+    spelledOk: '{word} appears to be correctly spelled.', suggestions: 'Possible spelling: {list}', none: 'No suggestion found.', failed: 'Request failed.', serverUnavailable: 'ReadMate could not reach its server. Start the app with python run.py and open http://127.0.0.1:5000.',
     definitionTitle: 'What does this word mean?', definitionHint: 'Double-click a word in your reading, or type it here. Then press the button.', definitionPlaceholder: 'Word from your reading', defineWord: 'Show meaning', needWord: 'Choose or type a word first.', hearMeaning: 'Hear the meaning',
     definitionByAI: 'AI-generated. It may be wrong, so compare it with the passage.', definitionTest: 'Test answer (not from AI)',
     helpfulQuestion: 'Was this helpful?', helpful: 'Helpful', notHelpful: 'Not helpful', feedbackSaved: 'Thank you. Your choice is kept only in this browser.', feedbackNotSaved: 'Thank you. This browser could not save your choice.'
@@ -49,7 +49,7 @@ const STRINGS = {
     noSpeech: 'Kivinjari hiki hakiwezi kutoa sauti.', noVoice: 'Kifaa hiki hakina sauti ya lugha hii. Bado unaweza kusoma maandishi.',
     noMic: 'Kivinjari hiki hakiwezi kusikiliza. Andika swali lako.', micError: 'Hitilafu ya sauti: {e}. Jaribu tena au andika swali.',
     listening: 'Ninasikiliza. Uliza swali lako.', youAsked: 'Uliuliza: “{q}”', interrupted: 'Sauti ilikatizwa.',
-    spelledOk: '{word} limeandikwa sawa.', suggestions: 'Huenda ulimaanisha: {list}', none: 'Hakuna pendekezo.', failed: 'Ombi halikufanikiwa.',
+    spelledOk: '{word} limeandikwa sawa.', suggestions: 'Huenda ulimaanisha: {list}', none: 'Hakuna pendekezo.', failed: 'Ombi halikufanikiwa.', serverUnavailable: 'ReadMate haijaweza kuwasiliana na seva. Anzisha programu kwa python run.py kisha ufungue http://127.0.0.1:5000.',
     definitionTitle: 'Neno hili lina maana gani?', definitionHint: 'Bofya neno mara mbili katika maandishi yako, au liandike hapa. Kisha bonyeza kitufe.', definitionPlaceholder: 'Neno kutoka kwenye maandishi', defineWord: 'Onyesha maana', needWord: 'Kwanza chagua au andika neno.', hearMeaning: 'Sikia maana',
     definitionByAI: 'Limetengenezwa na AI. Huenda lina makosa, kwa hivyo lilinganishe na maandishi.', definitionTest: 'Jibu la majaribio (si la AI)',
     helpfulQuestion: 'Je, hili limekusaidia?', helpful: 'Limenisaidia', notHelpful: 'Halijanisaidia', feedbackSaved: 'Asante. Chaguo lako limehifadhiwa kwenye kivinjari hiki pekee.', feedbackNotSaved: 'Asante. Kivinjari hiki hakikuweza kuhifadhi chaguo lako.'
