@@ -45,7 +45,7 @@ Two lists of misspelled words. The first was used while improving the checker, s
 | List | Right word suggested, before | After | Right word first, before | After |
 |---|---|---|---|---|
 | 22 words used while improving | 16 | 22 | 14 | 21 |
-| 30 new words | 14 | 23 | 12 | 18 |
+| 29 new words | 14 | 23 | 12 | 18 |
 
 It still misses some words, such as *enuf* (enough) and *naybor* (neighbour). It cannot notice a real word used in the
 wrong place, such as *rite* for *write*.
