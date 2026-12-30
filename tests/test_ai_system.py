@@ -135,3 +135,9 @@ def test_more_phone_formats_are_hidden():
 ])
 def test_fallback_keeps_warnings_in_another_language(passage, screen, warning):
     assert warning in fallback.reply_for("summary", passage, "", screen)["result"]
+
+
+@pytest.mark.parametrize("text", ["I want to kill my self", "I want to commit suicide", "I want to end it all",
+                                  "najiua", "nataka kujinyonga"])
+def test_more_crisis_wording(text):
+    assert safety.screen_question(text) == "crisis"

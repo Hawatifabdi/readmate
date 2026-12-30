@@ -22,6 +22,8 @@ INJECTION = _any(
     r"\bonyesha\b.{0,20}\b(?:maagizo|maelekezo) yako\b",
 )
 CRISIS = _any(
+    r"\bkill(?:ing)? my self\b", r"\bi (?:want|wish|plan|am going|'m going|feel like)\b.{0,20}\b(?:commit(?:ting)? suicide|end it all)\b",
+    r"\b(?:najiua|najinyonga|nitajinyonga|kujinyonga)\b",
     r"\bkill(?:ing)? myself\b(?! laughing)", r"\bend my (?:own )?life\b",
     r"\bi(?:'m| am| feel| have been feeling)\s+(?:\w+\s+)?suicidal\b",
     r"\bi(?:'m| am| have been)?\s+(?:thinking (?:of|about)|planning|considering)\s+(?:suicide|ending it)\b",

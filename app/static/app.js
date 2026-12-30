@@ -105,12 +105,19 @@ async function postJSON(path, payload) {
   return data;
 }
 
+// Only the newest request may show its answer: not one for an earlier passage or language.
+let latestRequest = 0;
+document.addEventListener('passage-opened', () => { latestRequest += 1; });
+$('language').addEventListener('change', () => { latestRequest += 1; });
+
 async function runAI(task, question = '') {
   if (!passage) return status(t('needText'));
   pauseReading();
   status(t('working'));
+  const mine = ++latestRequest;
   try {
     const data = await postJSON('/api/assist', { text: passage, task, question, history: chatTurns });
+    if (mine !== latestRequest) return;
     lastAnswer = data;
     showResult(task, data);
     if (task === 'voice_question' && !data.fallback && !data.guardrail) {
@@ -121,6 +128,7 @@ async function runAI(task, question = '') {
     status(t('ready'));
     if (task === 'voice_question') say(data.result);
   } catch (error) {
+    if (mine !== latestRequest) return;
     status(error.message);
     if (task === 'voice_question') say(error.message);
   }
