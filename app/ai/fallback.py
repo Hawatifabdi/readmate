@@ -9,7 +9,7 @@ from app.services.text_utils import split_sentences
 
 def _key_sentences(text: str, language: str, limit: int) -> list:
     sentences = split_sentences(text)
-    warnings = set(checks.caution_sentences(text, language))
+    warnings = set(checks.caution_sentences(text, checks.language_of(text, language)))
     chosen = [s for s in sentences if s in warnings]  # every warning stays
     for sentence in sentences:
         if len(chosen) >= limit:

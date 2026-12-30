@@ -1,8 +1,9 @@
 """Safety, privacy, memory, tools, caching, limits, feedback and security."""
 import json
 
-from app.ai import context, provider, review, safety, text_input, tools
+import pytest
 
+from app.ai import context, fallback, provider, review, safety, text_input, tools
 from tests.test_ai import FAITHFUL, PASSAGE, ask, body, client, fake, prompt_of  # noqa: F401  (fixtures)
 
 
@@ -124,3 +125,13 @@ def test_more_phone_formats_are_hidden():
     from app.ai.privacy import Redactor
     for number in ("254712345678", "(0712) 345-678", "+1 (555) 123-4567", "+254 712 345 678"):
         assert number not in Redactor().hide(f"Call {number} today."), number
+
+
+@pytest.mark.parametrize("passage,screen,warning", [
+    ("Dawa hii husaidia maumivu. Kunywa maji mengi. Pumzika vizuri nyumbani. Hifadhi mahali pakavu. "
+     "Usitumie dawa hii ukiwa mjamzito.", "en", "Usitumie dawa hii ukiwa mjamzito."),
+    ("This medicine helps with pain. Drink plenty of water. Rest well at home. Store it in a dry place. "
+     "Do not use it if you are pregnant.", "sw", "Do not use it if you are pregnant."),
+])
+def test_fallback_keeps_warnings_in_another_language(passage, screen, warning):
+    assert warning in fallback.reply_for("summary", passage, "", screen)["result"]
