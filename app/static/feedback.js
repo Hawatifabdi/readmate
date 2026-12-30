@@ -1,5 +1,6 @@
 // "Was this helpful?" buttons for AI answers.
-// Only counts are kept, and only in this browser. The passage, question and answer are never stored.
+// The browser keeps counts, and the server gets the rating for one answer id.
+// The passage, question and answer are never sent with a rating.
 const FEEDBACK_KEY = 'readmate.feedback';
 
 const loadFeedback = () => { try { return JSON.parse(localStorage.getItem(FEEDBACK_KEY)) || {}; } catch { return {}; } };
@@ -16,7 +17,7 @@ function countFeedback(task, choice, previous) {
 }
 
 // Puts a fresh pair of buttons in `box` for one answer.
-function showFeedback(box, task) {
+function showFeedback(box, task, answerId) {
   let chosen = null;
   const group = document.createElement('div');
   group.className = 'actions feedback';
@@ -37,6 +38,7 @@ function showFeedback(box, task) {
       if (chosen === choice) return;  // pressing twice counts once
       const saved = countFeedback(task, choice, chosen);
       chosen = choice;
+      if (answerId) postJSON('/api/feedback', { answer_id: answerId, rating: choice }).catch(() => {});
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
       thanks.textContent = t(saved ? 'feedbackSaved' : 'feedbackNotSaved');
     };
@@ -49,7 +51,7 @@ function showFeedback(box, task) {
 }
 
 // app.js sends "ai-answer" each time an AI answer is shown.
-document.addEventListener('ai-answer', event => showFeedback($('aiFeedback'), event.detail));
+document.addEventListener('ai-answer', event => showFeedback($('aiFeedback'), event.detail, lastAnswer && lastAnswer.answer_id));
 const clearFeedback = () => { $('aiFeedback').textContent = ''; };
 document.addEventListener('passage-opened', clearFeedback);
 $('language').addEventListener('change', clearFeedback);

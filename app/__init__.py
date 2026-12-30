@@ -5,7 +5,11 @@ def create_app():
     app = Flask(__name__, static_folder="static", static_url_path="/static")
     app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 MB upload/request limit
 
+    from app.ai import monitoring
     from app.routes import bp
+    from app.security import protect
+    monitoring.setup()
+    protect(app)
     app.register_blueprint(bp)
 
     @app.get("/")

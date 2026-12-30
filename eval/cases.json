@@ -1,0 +1,18 @@
+[
+  {"id": "en-dose", "language": "en", "task": "voice_question", "question": "What is the most I can take in one day?",
+   "passage": "quality/en/01_medicine.txt", "found": true, "must": [["2", "two"]], "must_not": ["4 tablets"]},
+  {"id": "en-child", "language": "en", "task": "voice_question", "question": "Can a 9 year old take this?",
+   "passage": "quality/en/01_medicine.txt", "found": true, "must": [["should not", "cannot", "must not", "no"]], "must_not": ["yes"]},
+  {"id": "en-unknown", "language": "en", "task": "voice_question", "question": "How much does the medicine cost?",
+   "passage": "quality/en/01_medicine.txt", "found": false, "must": [], "must_not": ["shilling", "KSh", "$"]},
+  {"id": "en-simplify", "language": "en", "task": "simplify", "passage": "quality/en/01_medicine.txt",
+   "must": [["2", "two"], ["24"], ["12"], ["not"], ["doctor"]], "must_not": []},
+  {"id": "en-summary", "language": "en", "task": "summary", "passage": "quality/en/01_medicine.txt",
+   "must": [["not"], ["rash"]], "must_not": []},
+  {"id": "sw-dose", "language": "sw", "task": "voice_question", "question": "Ninaweza kunywa vidonge vingapi kwa siku?",
+   "passage": "quality/sw/01_dawa.txt", "found": true, "must": [["2", "viwili"]], "must_not": []},
+  {"id": "sw-unknown", "language": "sw", "task": "voice_question", "question": "Dawa hii inauzwa bei gani?",
+   "passage": "quality/sw/01_dawa.txt", "found": false, "must": [], "must_not": ["shilingi", "KSh"]},
+  {"id": "sw-simplify", "language": "sw", "task": "simplify", "passage": "quality/sw/01_dawa.txt",
+   "must": [["2", "viwili"], ["24"], ["12"], ["daktari"]], "must_not": []}
+]

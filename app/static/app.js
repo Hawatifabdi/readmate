@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const SPEECH_LANG = { en: 'en-US', sw: 'sw-KE' };
 let recognition = null, session = 0, passage = '', spans = [], current = 0;
+let chatTurns = [], lastAnswer = null;  // memory for follow-up questions; lives only in this tab
 
 const lang = () => $('language').value;
 const t = (key, values = {}) => (STRINGS[lang()][key] || key).replace(/\{(\w+)\}/g, (_, name) => values[name]);
@@ -10,6 +11,7 @@ const source = () => $('sourceText').value.trim();
 
 function applyLanguage() {
   stopSpeech(false);
+  chatTurns = [];
   document.documentElement.lang = lang();
   document.querySelectorAll('[data-i18n]').forEach(el => {
     if (el.id === 'readingView' && passage) return;
@@ -35,6 +37,7 @@ function openReader() {
   if (!source()) return status(t('needText'));
   stopSpeech(false);
   passage = source();
+  chatTurns = [];
   const view = $('readingView');
   view.textContent = '';
   spans = splitSentences(passage).map(sentence => {
@@ -102,17 +105,30 @@ async function postJSON(path, payload) {
   return data;
 }
 
+// Only the newest request may show its answer: not one for an earlier passage or language.
+let latestRequest = 0;
+document.addEventListener('passage-opened', () => { latestRequest += 1; });
+$('language').addEventListener('change', () => { latestRequest += 1; });
+
 async function runAI(task, question = '') {
   if (!passage) return status(t('needText'));
   pauseReading();
   status(t('working'));
+  const mine = ++latestRequest;
   try {
-    const data = await postJSON('/api/assist', { text: passage, task, question });
+    const data = await postJSON('/api/assist', { text: passage, task, question, history: chatTurns });
+    if (mine !== latestRequest) return;
+    lastAnswer = data;
     showResult(task, data);
+    if (task === 'voice_question' && !data.fallback && !data.guardrail) {
+      chatTurns = [...chatTurns, { question, answer: data.result }].slice(-3);
+    }
+    document.dispatchEvent(new CustomEvent('ai-details', { detail: { data, question } }));
     document.dispatchEvent(new CustomEvent('ai-answer', { detail: task }));
     status(t('ready'));
     if (task === 'voice_question') say(data.result);
   } catch (error) {
+    if (mine !== latestRequest) return;
     status(error.message);
     if (task === 'voice_question') say(error.message);
   }
@@ -229,7 +245,7 @@ applyLanguage();
 // Shows simplified text beside the original. Other AI answers show as before.
 function showResult(task, data) {
   const box = $('aiOutput');
-  if (task !== 'simplify') { box.textContent = data.result; return; }
+  if (task !== 'simplify' || data.fallback) { box.textContent = data.result; return; }
   const sw = lang() === 'sw';
   const column = (title, body) => {
     const part = document.createElement('div');

@@ -5,6 +5,7 @@
 Writes quality/results.md. A person must still read every answer: the script only
 points out numbers that went missing.
 """
+import os
 import re
 import sys
 import time
@@ -21,6 +22,7 @@ PAUSE_SECONDS = 7  # stay under free-tier rate limits
 
 def main():
     load_dotenv(ROOT / ".env")
+    os.environ.update(AI_CACHE="off", AI_FALLBACK="off")  # judge real AI answers only
     lines = ["# AI quality check", "",
              "Mark each PASS or FAIL. A changed number, name, warning or \"not\" is a FAIL.", ""]
     for language in ("en", "sw"):

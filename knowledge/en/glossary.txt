@@ -1,0 +1,4 @@
+# One "word: meaning" per line. Only add meanings your team has checked.
+dose: the amount of medicine you take at one time.
+rash: red or sore spots or patches on the skin.
+tablet: a small, solid piece of medicine that you swallow.

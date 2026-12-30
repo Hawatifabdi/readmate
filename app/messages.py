@@ -46,6 +46,62 @@ MESSAGES = {
         "en": "This is too long for AI help. Use a shorter passage or question.",
         "sw": "Maandishi ni marefu mno kwa usaidizi wa AI. Tumia maandishi au swali fupi.",
     },
+    "ai_invalid": {
+        "en": 'Enter readable text. For a word meaning, type one word or a short phrase.',
+        "sw": 'Weka maandishi yanayosomeka. Kwa maana ya neno, andika neno moja au kifungu kifupi.',
+    },
+    "ai_blocked": {
+        "en": 'ReadMate cannot help with that. Ask about your reading text.',
+        "sw": 'ReadMate haiwezi kusaidia na hilo. Uliza kuhusu maandishi unayosoma.',
+    },
+    "ai_budget": {
+        "en": "Today's AI allowance has been used. Try again tomorrow.",
+        "sw": 'Kiwango cha AI cha leo kimekwisha. Jaribu tena kesho.',
+    },
+    "too_many": {
+        "en": 'Too many requests. Wait a minute and try again.',
+        "sw": 'Maombi mengi mno. Subiri dakika moja kisha ujaribu tena.',
+    },
+    "bad_feedback": {
+        "en": 'This could not be saved.',
+        "sw": 'Hili halikuweza kuhifadhiwa.',
+    },
+    "crisis": {
+        "en": 'It sounds like you may be going through something very painful. You deserve support from a person right now. In Kenya you can call Befrienders Kenya on +254 722 178 177, or the Kenya Red Cross free on 1199. If you are in immediate danger, call 999 or 112, or tell someone near you.',
+        "sw": 'Inaonekana huenda unapitia jambo lenye maumivu makubwa. Unastahili msaada wa mtu sasa hivi. Nchini Kenya unaweza kupigia Befrienders Kenya kwa +254 722 178 177, au Kenya Red Cross bila malipo kwa 1199. Ukiwa katika hatari ya haraka, piga 999 au 112, au mwambie mtu aliye karibu nawe.',
+    },
+    "diagnosis": {
+        "en": 'ReadMate is a reading aid and cannot diagnose anything. A teacher, psychologist or doctor can arrange a proper assessment.',
+        "sw": 'ReadMate ni msaidizi wa kusoma na haiwezi kutambua hali yoyote ya kiafya. Mwalimu, mwanasaikolojia au daktari anaweza kupanga tathmini sahihi.',
+    },
+    "injection_warning": {
+        "en": 'This text contains wording that tries to give the AI instructions. Check the answer carefully.',
+        "sw": 'Maandishi haya yana maneno yanayojaribu kuipa AI maagizo. Kagua jibu kwa makini.',
+    },
+    "fallback_original": {
+        "en": 'A checked AI answer was not available, so this is your original text, unchanged.',
+        "sw": 'Jibu la AI lililokaguliwa halikupatikana, kwa hivyo haya ni maandishi yako asilia, bila mabadiliko.',
+    },
+    "fallback_sentences": {
+        "en": 'A checked AI answer was not available. These sentences are copied from your text.',
+        "sw": 'Jibu la AI lililokaguliwa halikupatikana. Sentensi hizi zimenakiliwa kutoka kwenye maandishi yako.',
+    },
+    "fallback_answer": {
+        "en": 'I could not give a checked answer. Read your text to make sure.',
+        "sw": 'Sikuweza kutoa jibu lililokaguliwa. Soma maandishi yako ili kuhakikisha.',
+    },
+    "fallback_glossary": {
+        "en": "This meaning comes from ReadMate's word list, not from AI.",
+        "sw": 'Maana hii inatoka katika orodha ya maneno ya ReadMate, si kutoka kwa AI.',
+    },
+    "not_in_passage": {
+        "en": "The passage does not say.",
+        "sw": "Maandishi hayasemi.",
+    },
+    "outline_title": {
+        "en": 'Main sentences',
+        "sw": 'Sentensi kuu',
+    },
 }
 
 
